@@ -22,9 +22,8 @@ for i in range(2000):
     errors = predictions - y
     loss = np.mean(errors ** 2)
 
-    for n in range(2):
-        dw = 2 * np.mean(errors * x[:, n])
-        w[n] -= learningRate * dw
+    dw = (2 / len(x)) * (x.T @ errors)
+    w -= learningRate * dw
 
     db = 2 * np.mean(errors)
     b -= learningRate * db
